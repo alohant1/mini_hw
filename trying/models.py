@@ -13,12 +13,15 @@ class Kiosk(models.Model):
     )
 
     def __str__(self):
-        return f'Киоск: {self.title}'
+        return f'Киоск: {self.name}'
 
     class Meta:
         verbose_name = 'Киоск',
         verbose_name_plural = 'Киоски',
         ordering = ['-published']
+
+    kiosk = models.ManyToManyField('IceCream')
+
 
 class IceCream(models.Model):
 
@@ -32,6 +35,8 @@ class IceCream(models.Model):
         verbose_name='Цена',
     )
 
+    ice_cream = models.ManyToManyField('Kiosk')
+
     def __str__(self):
         return f'Мороженое: {self.name}'
 
@@ -40,11 +45,13 @@ class IceCream(models.Model):
         verbose_name_plural = 'Мороженое',
         ordering = ['-published']
 
+
+
 class Human(models.Model):
 
     name = models.CharField(
         max_length=40,
-        verbose_name='Имя человека'
+        verbose_name='Имя человека',
     )
 
     vallet_size = models.DecimalField(
@@ -52,7 +59,7 @@ class Human(models.Model):
         decimal_places=2,
         null=True,
         blank=True,
-        verbose_name='Размер кошелька'
+        verbose_name='Размер кошелька',
     )
 
     def __str__(self):
@@ -61,4 +68,27 @@ class Human(models.Model):
     class Meta:
         verbose_name = 'Человек',
         verbose_name_plural = 'Люди',
+        ordering = ['-published']
+
+
+class Child(models.Model):
+
+    name = models.CharField(
+        max_length=40,
+        verbose_name='Имя Ребёнка'
+    )
+
+    vallet_size = models.IntegerField(
+        max_length=4,
+        null=False,
+        blank=False,
+        verbose_name='Возраст',
+    )
+
+    def __str__(self):
+        return f'Ребёнок: {self.name}'
+
+    class Meta:
+        verbose_name = 'Ребёнок',
+        verbose_name_plural = 'Дети',
         ordering = ['-published']
