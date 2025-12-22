@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная :: Bootstrap other</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-grid.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-utilities.css' %}">
+
+</head>
+<body>
+<hr>
+    <h1 class="mx-md-5">Заголовок другой страницы</h1>
+    <nav>
+        <a href="{% url 'tsw:index' %}" class="clearfix::after mx-lg-4">Обратно на 1 страницу</a>
+    </nav>
+    <hr>
+
+    <div class="row mx-lg-4 flex-row-reverse">
+        <p class="align-items-end ">Элемент</p>
+        <p class="align-items-end">Элемент</p>
+        <p class="align-self-center">Элемент</p>
+        <p class="align-content-center">Элемент</p>
+        <p class="align-items-center">Элемент</p>
+    </div>
+
+<hr>
+
+
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'js/bootstrap.esm.js' %}"></script>
+    <script src="{% static 'js/bootstrap.js' %}"></script>
+</body>
+</html>

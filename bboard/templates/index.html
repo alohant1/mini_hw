@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Главная{% endblock %} :: Bootstrap gaming</title>
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-grid.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-utilities.css' %}">
+
+</head>
+
+	<body>
+	<hr>
+	<hr>
+	<nav>
+		<a href="{% url 'tsw:other' %}" class="nav-link">Я не придумал для чего это поэтому оно тоже ведёт на 2 страницу</a>
+		<button class="btn-warning">Кнопка</button>
+	</nav>
+	<div class="flex-fill">
+		<table class="table col-lg-6 h-25 offset-1">
+			<caption class="caption-top">
+				<a href="{% url 'tsw:other' %}" class="link-secondary link-success">Ссылка на другую тестовую страницу</a>
+			</caption>
+			<tr>
+				<th class="table-primary col-md-3 ps-lg-5" >Заголовок</th>
+				<th class="table-primary col-md-3">Заголовок</th>
+				<th class="table-primary col-md-2">Заголовок</th>
+			</tr>
+			<tr>
+				<td class="table-secondary ps-lg-5">Информация, полезная или не очень</td>
+				<td class="table-secondary">Информация, полезная или не очень</td>
+				<td class="table-secondary">Информация, полезная или не очень</td>
+			</tr>
+			<tr>
+				<td class="table-warning ps-lg-5">Информация, полезная или не очень</td>
+				<td class="table-warning">Информация, полезная или не очень</td>
+				<td class="table-warning">Информация, полезная или не очень</td>
+			</tr>
+			<tr>
+				<td class="table-danger ps-lg-5">Информация, полезная или не очень</td>
+				<td class="table-danger">Информация, полезная или не очень</td>
+				<td class="table-danger">Информация, полезная или не очень</td>
+			</tr>
+			<tr>
+				<td class="table-responsive ps-lg-5">Информация, полезная или не очень</td>
+				<td class="table-responsive">Информация, полезная или не очень</td>
+				<td class="table-responsive">Информация, полезная или не очень</td>
+			</tr>
+		</table>
+		{# ВТОРАЯ ТЕСТОВАЯ ТАБЛИЦА #}
+		<table class="table col-lg-4 offset-1">
+			<tr>
+				<th class="table-primary col-md-3 ps-lg-4" >Заголовок</th>
+				<th class="table-primary col-md-3">Заголовок</th>
+				<th class="table-primary col-md-2">Заголовок</th>
+			</tr>
+			<tr>
+				<td class="table-secondary ps-lg-4">Не заголовок</td>
+				<td class="table-secondary">Не заголовок</td>
+				<td class="table-secondary">Не заголовок</td>
+			</tr>
+			<tr>
+				<td class="table-warning ps-lg-4">Не заголовок</td>
+				<td class="table-warning">Не заголовок</td>
+				<td class="table-warning">Не заголовок</td>
+			</tr>
+			<tr>
+				<td class="table-danger ps-lg-4">Не заголовок</td>
+				<td class="table-danger">Не заголовок</td>
+				<td class="table-danger">Не заголовок</td>
+			</tr>
+			<tr>
+				<td class="table-info ps-lg-4">Не заголовок</td>
+				<td class="table-info">Не заголовок</td>
+				<td class="table-info">Не заголовок</td>
+			</tr>
+		</table>
+	</div>
+
+
+			<script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+			<script src="{% static 'js/bootstrap.esm.js' %}"></script>
+			<script src="{% static 'js/bootstrap.js' %}"></script>
+
+	</body>
+</html>
