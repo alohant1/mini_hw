@@ -1,6 +1,9 @@
 {% extends "layout/basic.html" %}
 
 {% block content %}
+    <p>Содержимое базы:</p>
+    {{ block.super }}
+
   {% for bb in bbs %}
   <div>
 

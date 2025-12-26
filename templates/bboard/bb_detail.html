@@ -8,13 +8,13 @@
 
     <h2>{{ bb.title }}</h2>
     <p>{{ bb.content }}</p>
-    <p>Цена {{ bb.price }}</p>
+    <p>Цена {{ bb.price|floatformat:'2g' }}</p>
 
     <p>
-        <a href="{% url 'bboard:update' bb.pk %]">
+        <a href="{% url 'bboard:update' bb.pk %}">
             <button type="button">Изменить</button>
         </a>
-        <a href="{% url 'bboard:delete' bb.pk %]">
+        <a href="{% url 'bboard:delete' bb.pk %}">
             <button type="button">Удалить</button>
         </a>
     </p>
