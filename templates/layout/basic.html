@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Главная{% endblock %} :: Доска объявлений</title>
+
+    {% static 'style.css' ass css_url %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{{ css_url }}">
+
+
+</head>
+<body>
+
+    <header>
+        <h1>Объявления</h1>
+    </header>
+
+    {% include 'inc/main_menu.html' %}
+
+    <section>
+        {% block content %}
+            <p>Содержимое базового шаблона</p>
+        {% endblock %}
+    </section>
+
+</body>
+</html>
