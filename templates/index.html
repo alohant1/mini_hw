@@ -4,6 +4,9 @@
     <p>Содержимое базы:</p>
     {{ block.super }}
 
+    <h3>
+        <a href="{% url 'bboard:assignments' %}">К списку задач</a>
+    </h3>
   {% for bb in bbs %}
   <div>
 

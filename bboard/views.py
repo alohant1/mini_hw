@@ -31,15 +31,15 @@ from bboard.models import Bb, Rubric
 #     resp.writelines(('страница', ' сайта'))
 #     resp['keywords'] = 'Python, Django'
 #     return resp
-
+#
 # def index(request):
 #     bbs = Bb.objects.all()
 #     rubrics = Rubric.objects.all()
 #     context = {'bbs': bbs, 'rubrics': rubrics}
 #     template = get_template('index.html')
 #     return HttpResponse(template.render(context, request))
-
-
+#
+#
 # def index(request):
 #     bbs = Bb.objects.all()
 #     rubrics = Rubric.objects.all()
@@ -64,7 +64,11 @@ def by_rubric(request, rubric_id):
     return render(request, 'by_rubric.html', context)
 
 
+def assignments(request):
+    return render(request, 'assignments.html')
 
+def gallery(request):
+    return render(request, 'gallery.html')
 
 
 # def add(request):

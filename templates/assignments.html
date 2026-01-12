@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список задач</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{{ css_url }}">
+</head>
+<body>
+
+    <div>
+        <p>
+            <a href="{% url 'bboard:index' %}">
+                На настоящую главную страницу
+            </a>
+        </p>
+
+        <p>
+            <a href="{% url 'bboard:add' %}">
+                Добавить объявление
+            </a>
+        </p>
+
+        <p>
+            <a href="{% url 'bboard:gallery' %}">
+                Посетить галерею дважды
+            </a>
+        </p>
+
+        <p>
+            <a href="{% url 'bboard:gallery' %}">
+                Второй важный сайт
+            </a>
+        </p>
+
+
+    </div>
+
+</body>
+</html>
