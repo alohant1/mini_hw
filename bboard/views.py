@@ -75,7 +75,8 @@ def add_and_save(request):
         bbf = BbForm(request.POST)
 
         if bbf.is_valid():
-            bbf.save()
+            if bbf.has_changes():
+                bbf.save()
             return HttpResponseRedirect(reverse(
                 'bboard:by_rubric',
                 kwargs={'rubric_id': bbf.cleaned_data['rubric'].pk}))
