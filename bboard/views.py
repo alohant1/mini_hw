@@ -13,12 +13,12 @@ from django.views.generic.list import ListView
 from django.views.decorators.http import require_GET, require_POST, require_safe, require_http_methods
 
 
-from bboard.forms import BbForm
+from bboard.forms import BbForm, RubForm
 from bboard.models import Bb, Rubric
 
 
 def index(request):
-    rubrics = Rubric.objects.annotate(cnt=Count('bb')).filter(cnt__gt=0)
+    rubrics = Rubric.objects.annotate(cnt=Count('bb'))
 
     bbs = Bb.objects.all()
     paginator = Paginator(bbs, 2)
@@ -119,6 +119,16 @@ class BbCreateView(CreateView):
         return context
 
 
+class CreateRub(CreateView):
+    template_name = 'create_rubric.html'
+    form_class = RubForm
+    success_url = '/'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        return context
+
+
 class BbUpdateView(UpdateView):
     model = Bb
     template_name = 'bboard/bb_form.html'
@@ -161,7 +171,7 @@ class BbRubricBbsView(ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['rubrics'] = Rubric.objects.annotate(cnt=Count('bb')).filter(cnt__gt=0)
+        context['rubrics'] = Rubric.objects.all()
         context['current_rubric'] = Rubric.objects.get(pk=self.kwargs['rubric_id'])
         return context
 
