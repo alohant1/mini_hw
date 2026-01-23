@@ -2,7 +2,7 @@ from xml.dom import VALIDATION_ERR
 
 from django.core import validators
 from django.core.exceptions import ValidationError
-from django.forms import ModelForm, modelform_factory, DecimalField
+from django.forms import ModelForm, modelform_factory, DecimalField, modelformset_factory
 from django.forms.widgets import Select
 from bboard.models import Bb, Rubric
 from django import forms
@@ -97,3 +97,29 @@ class BbForm(ModelForm):
         model = Bb
         fields = ('title', 'content', 'price', 'rubric')
         labels = {'title': 'Название товара'}
+
+
+class RubForm(ModelForm):
+    name = forms.CharField(
+        label='Название рубрики'
+    )
+
+    def clean_name(self):
+        check = self.cleaned_data['name']
+        if check == 'Матрас':
+            raise ValidationError('Матрас это не рубрика')
+        elif len(check) < 5:
+            raise ValidationError('Слишком короткое название рубрики')
+        return check
+
+    class Meta:
+        model = Rubric
+        fields = ('name',)
+
+
+RubricFormSet = modelformset_factory(
+    Rubric,
+    fields=('name',),
+    can_order=True,
+    can_delete=True,
+)

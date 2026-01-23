@@ -16,10 +16,15 @@ class Rubric(models.Model):
         verbose_name='Название'
     )
 
+    order = models.SmallIntegerField(
+        default=0,
+        db_index=True,
+    )
+
     class Meta:
         verbose_name = 'Рубрика'
         verbose_name_plural = 'Рубрики'
-        ordering = ('name', )
+        ordering = ('order', 'name')
 
     def __str__(self):
         return self.name
