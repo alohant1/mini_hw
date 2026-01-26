@@ -1,5 +1,4 @@
-
-
+from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path, re_path
 from django.views.generic import CreateView
 
@@ -25,5 +24,8 @@ urlpatterns = [
 
     path('<int:rubric_id>/', BbRubricBbsView.as_view(), name='by_rubric'),
     path('detail/<int:pk>/', BbDetailView.as_view(), name='detail'),
+    path('accounts/login/', LoginView.as_view(), name='login'),
+    path('accounts/logout/', LogoutView.as_view(next_page='bboard:index'), name='logout'),
+
     path('', index, name='index'),
 ]
