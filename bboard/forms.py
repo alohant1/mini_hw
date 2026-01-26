@@ -60,7 +60,7 @@ from django import forms
 class BbForm(ModelForm):
     title = forms.CharField(
         label='Название товара',
-        validators=[validators.RegexValidator(regex='^.{4,}$')],
+        # validators=[validators.RegexValidator(regex='^.{4,}$')],
         error_messages={'invalid': 'слишком короткое название товара'}
     )
 

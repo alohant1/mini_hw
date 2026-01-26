@@ -65,10 +65,10 @@ class Bb(models.Model): #Таблица в базе данных (модель)
     title = models.CharField(
         max_length=50,
         verbose_name='Товар',
-        validators=[
-            validators.RegexValidator(regex='^,{4,}$'),
-        ],
-        error_messages ={'invalid': 'Гони 4 символа хотя бы'},
+        # validators=[
+        #     validators.RegexValidator(regex='^,{4,}$'),
+        # ],
+        # error_messages ={'invalid': 'Гони 4 символа хотя бы'},
     )
 
     content = models.TextField(
@@ -83,7 +83,7 @@ class Bb(models.Model): #Таблица в базе данных (модель)
         null=True,
         blank=True,
         verbose_name='Цена',
-        validators=[validate_even],
+        # validators=[validate_even],
     )
 
     published = models.DateTimeField(
