@@ -1,0 +1,14 @@
+{% extends "layout/basic.html" %}
+
+{% block title %}Обновление объявлений{% endblock %}
+
+{% block content %}
+<h2>Изменение объявлений</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+
+    </form>
+{% endblock %}
