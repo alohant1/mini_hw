@@ -30,6 +30,12 @@ class Rubric(models.Model):
         return self.name
 
 
+class RefRubric(Rubric):
+    class Meta:
+        proxy = True
+        ordering = ['-name']
+
+
 class Bb(models.Model): #Таблица в базе данных (модель)
     # KINDS = (
     #     ('b', 'Куплю'),
