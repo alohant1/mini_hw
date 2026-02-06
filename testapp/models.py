@@ -7,6 +7,26 @@ from django.db import models
 from django.db.models import CASCADE
 
 
+class UsefulQuerySet(models.QuerySet):
+    def order_by_bb_count(self):
+        return super().order_by('-use_level')
+
+
+class UsefulManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(role="UE")
+
+    def order_by_bb_count(self):
+        return UsefulQuerySet(self.model, using=self._db)
+
+
+class UselessManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(role="US")
+
+
+
+
 class AppUser(models.Model):
     is_activated = models.BooleanField(
         default=False,
@@ -23,11 +43,17 @@ class AppUser(models.Model):
 
 class Spare(models.Model):
     name = models.CharField(max_length=30)
+    use_level = models.IntegerField(null=True, blank=True)
 
     notes = GenericRelation('Note' ,related_query_name='spare')
+    role = models.CharField(max_length=2, default='UE', choices={"UE": ("Полезная"), "US": ("Бесполезная")})
 
     def __str__(self):
         return f'{self.name}'
+
+    objects = models.Manager()
+    useful = UsefulManager()
+    useless = UselessManager()
 
 
 class Machine(models.Model):
