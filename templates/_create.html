@@ -1,0 +1,19 @@
+{% extends "layout/basic.html" %}
+
+{% block title %}Добавление объявлений{% endblock %}
+
+{% block content %}
+<h2>Добавление объявлений</h2>
+
+
+    {% if form.is_multipart %}
+        <form method="post" enctype="multipart/form-data">
+    {% else %}
+        <form method="post">
+    {% endfor %}
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить</button>
+    </form>
+
+{% endblock %}
