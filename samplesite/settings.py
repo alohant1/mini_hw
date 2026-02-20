@@ -38,12 +38,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'bboard',
     'captcha',
     'precise_bbcode',
     'django_bootstrap5',
 
     'testapp',
-    'bboard',
 ]
 
 MIDDLEWARE = [
@@ -70,6 +70,12 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
+            'libraries': {
+                'bbtags': 'bboard.templatetags.bbtags',
+            },
+            'builtins': [
+                'bboard.templatetags.bbtags'
+            ]
         },
     },
 ]
