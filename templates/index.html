@@ -2,8 +2,6 @@
 
 {% load django_bootstrap5 %}
 
-{% load bbcode_tags %}
-
 {% block content %}
 
     {% for bb in bbs %}
@@ -15,10 +13,7 @@
           </a>
       </h2>
 
-      {# <p>{{ bb.content }}</p> #}
-      <p>{% bbcode bb.content %}</p>
-        <hr>
-      <p>{{ bb.content|bbcode|safe }}</p>
+      <p>{{ bb.content }}</p>
       <p>
           <a href="{% url 'bboard:by_rubric' bb.rubric.pk %}/">{{ bb.rubric.name }}</a>
       </p>

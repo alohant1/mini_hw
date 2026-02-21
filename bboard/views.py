@@ -36,6 +36,13 @@ def index(request):
     context = {'bbs': page.object_list, 'page': page, 'rubrics': rubrics}
     return render(request, 'index.html', context)
 
+def bootstrapped(request):
+    rubrics = Rubric.objects.annotate(cnt=Count('bb')).filter(cnt__gt=0)
+    bbs = Bb.objects.all()
+
+    context = {'bbs': bbs, 'rubrics': rubrics}
+    return render(request, 'bootstrapped.html', context)
+
 
 def by_rubric(request, rubric_id):
     # bbs = get_list_or_404(Bb, rubric_id)
