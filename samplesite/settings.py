@@ -150,6 +150,9 @@ STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
+MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_URL = '/media/'
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
@@ -163,3 +166,5 @@ LOGOUT_REDIRECT_URL = None
 # precise_bbcode
 BBCODE_NEWLINE = '<br>'
 BBCODE_SMILIES_UPLOAD_TO = BASE_DIR / 'static/smilies'
+
+# FILE_UPLOAD_MAX_MEMORY_SIZE =

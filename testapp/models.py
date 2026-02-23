@@ -1,10 +1,12 @@
 
-
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.contrib.contenttypes.models import ContentType
+from django.core import validators
 from django.db import models
 from django.db.models import CASCADE
+
+from bboard.models import get_timestamp_path
 
 
 class UsefulQuerySet(models.QuerySet):
@@ -101,3 +103,17 @@ class Note(models.Model):
 #
 #     class Meta:
 #         ordering = ['order', 'name']
+
+class Img(models.Model):
+    img = models.ImageField(
+        verbose_name='Изображение',
+        upload_to=get_timestamp_path,
+    )
+
+    desc = models.TextField(
+        verbose_name='Описание',
+    )
+
+    class Meta:
+        verbose_name = 'Изображение'
+        verbose_name_plural = 'Изображения'

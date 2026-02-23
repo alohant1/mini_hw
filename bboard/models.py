@@ -1,6 +1,13 @@
+from datetime import datetime
+from os.path import splitext
+
 from django.core import validators
 from django.core.exceptions import ValidationError
 from django.db import models
+
+
+def get_timestamp_path(instance, filename):
+    return f'{datetime.now().timestamp(), splitext(filename)[1]}'
 
 
 class RubricQuerySet(models.QuerySet):
@@ -141,6 +148,9 @@ class Bb(models.Model): #Таблица в базе данных (модель)
 
     objects = models.Manager()
     by_price = BbManager()
+
+    # archive = models.FileField(upload_to=get_timestamp_path)
+
 
     def __str__(self):
         return f'Объявление: {self.title}'

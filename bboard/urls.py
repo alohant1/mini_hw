@@ -1,7 +1,8 @@
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path, re_path
 from django.views.generic import CreateView
-
+from django.conf.urls.static import static
+from django.conf import settings
 from bboard.models import Bb
 from bboard.views import (index, BbDetailView,
                           BbCreateView, BbRubricBbsView, BbUpdateView,
@@ -31,3 +32,5 @@ urlpatterns = [
 
     path('search/', search, name='search'),
 ]
+
+

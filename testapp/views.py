@@ -1,6 +1,9 @@
 from django.db import transaction
 from django.db.transaction import atomic
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+
+from testapp.forms import ImgForm
+from testapp.models import Img
 
 
 # @transaction.atomic
@@ -9,3 +12,17 @@ from django.shortcuts import render
 #         with atomic():
 #             # savepoint -> savepoint_commit
 #             pass
+
+def add_img(request):
+    if request.method == 'POST':
+        form = ImgForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('testapp:add')
+    else:
+        form = ImgForm()
+
+    imgs = Img.objects.all()
+
+    context = {'form': form, 'imgs': imgs}
+    return render(request, 'testapp/add.html', context)

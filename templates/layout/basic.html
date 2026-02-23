@@ -11,7 +11,7 @@
     {# <link href="{% static 'bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" crossorigin="anonymous"> #}
     {% bootstrap_css %}
 
-    {% static 'style.css' ass css_url %}
+    {% static 'style.css' as css_url %}
     <link rel="stylesheet" href="{% static 'style.css' %}">
     <link rel="stylesheet" href="{{ css_url }}">
 
