@@ -1,0 +1,16 @@
+{% extends "layout/basic.html" %}
+
+{% load static %}
+
+{% block content %}
+
+{% for user in usr %}
+    <div>
+        <h2>Пользователь {{ forloop.counter }}: {{ user.username }}</h2>
+        <p>Is a superuser? {{ user.is_superuser }}</p>
+        <p>Пароль: {{ user.password }}</p>
+    </div>
+    <hr>
+{% endfor %}
+
+{% endblock %}

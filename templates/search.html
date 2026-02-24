@@ -1,0 +1,29 @@
+{% extends "layout/basic.html" %}
+
+{% block title %}Поиск объявлений{% endblock %}
+
+{% block content %}
+<h2>Поиск объявлений</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Найти</button>
+
+    </form>
+
+    {% for user in usr %}
+    <div>
+        <div>
+            <p>Имя пользователя: <strong>{{ user.username }}</strong></p>
+            <p>Пароль лол:<br><strong>{{ user.password }}</strong></p>
+        </div>
+    </div>
+    <hr>
+    {% empty %}
+        <h2>Пользователей нет</h2>
+
+    {% endfor %}
+
+{% endblock %}
