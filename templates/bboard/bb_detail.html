@@ -1,0 +1,30 @@
+{% extends "layout/basic.html" %}
+
+{% block title %}{{ bb.title }}{% endblock %}
+
+{% block content %}
+
+    {% lst ', ' '1' '2' '3' '4' '5' '6' %}
+    {% ulist '1' '2' '3' '4' %}
+    {% hrlist '1' '2' '3' '4' '5' '6' '7' '8' '9' %}
+    {% line '-----' 'I' 'I' 'I' 'I' 'I' 'I' %}
+
+
+    <p><strong>Рубрика:</strong> {{ bb.rubric.name }}</p>
+
+    <h2>{{ bb.title|announce }}</h2>
+    <p>{{ bb.content|halved }}</p>
+    {# Проверяет наличие буквы а #}
+    <p>{{ bb.content|is_a }}</p>
+    <p>Цена {{ bb.price|cur }}</p>
+
+    <p>
+        <a href="{% url 'bboard:update' bb.pk %}">
+            <button type="button" class="btn btn-primary">Изменить</button>
+        </a>
+        <a href="{% url 'bboard:delete' bb.pk %}">
+            <button type="button" class="btn btn-danger">Удалить</button>
+        </a>
+    </p>
+
+{% endblock %}
