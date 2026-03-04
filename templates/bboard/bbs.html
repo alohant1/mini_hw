@@ -1,0 +1,15 @@
+{% extends "layout/basic.html" %}
+
+{% block title %}Правка Объявлений рубрики{% endblock %}
+
+{% block content %}
+<h2>Правка Объявлений рубрики: {{ current_rubric.name }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ formset.as_p }}
+
+        <button type="submit">Сохранить</button>
+
+    </form>
+{% endblock %}

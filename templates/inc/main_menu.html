@@ -1,0 +1,53 @@
+<nav>
+    <a href="{% url 'bboard:index' %}">Главная</a>
+    <a href="{% url 'bboard:add' %}">Добавить Объявление</a>
+    <a href="{% url 'bboard:create_rubric' %}">Добавить Рубрику</a>
+
+    <a href="{% url 'admin:index' %}">Админка</a>
+
+
+
+    {% if user.is_authenticated %}
+        <form action="{% url 'bboard:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-lg">Выйти</button>
+        </form>
+    {% else %}
+            <a href="{% url 'bboard:login' %}">Войти</a>
+    {% endif %}
+
+    {% for rubric in rubrics %}
+        <a href="{% url 'bboard:by_rubric' rubric.pk %}">
+            {{ rubric.name }} ({{ rubric.cnt }})</a>
+    {% endfor %}
+
+
+
+
+
+
+   {# НАЧАЛО ДЗ ОТСЮДА #}
+    <hr>
+    <p class="text-primary">Все пользователи:</p>
+    {% for user in all_users %}
+        <h5>
+            <span class="badge bg-secondary bg-info text-dark">
+                {{ user.username }}
+            </span>
+        </h5>
+    {% endfor %}
+    <hr>
+
+    {% if user.is_authenticated %}
+        <p class="text-primary">Все группы текущего пользователя:</p>
+        {% for group in current_groups %}
+            <h5>
+                <span class="badge rounded-pill bg-warning text-dark">
+                    {{ group.name }}
+                </span>
+            </h5>
+        {% empty %}
+            <p>У текущего пользователя нет групп, лол</p>
+        {% endfor %}
+    {% endif %}
+</nav>
