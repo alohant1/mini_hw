@@ -2,7 +2,9 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.db import transaction
 from django.db.transaction import atomic
+from django.http import HttpResponse
 from django.shortcuts import render, redirect
+from django.template.loader import render_to_string
 
 from testapp.forms import ImgForm
 from testapp.models import Img
@@ -16,6 +18,21 @@ from testapp.models import Img
 #             pass
 
 def add_img(request):
+    if request.session.test_cookie_worked():
+        request.session.delete_test_cookie()
+        print('COOKIES deleted')
+    else:
+        print('COOKIES не работают')
+
+    request.session.set_test_cookie()
+
+    if 'counter' in request.COOKIES:
+        # cnt = int(request.COOKIES['counter']) + 1
+        cnt = request.session['counter'] + 1
+    else:
+        cnt = 1
+
+
     if request.method == 'POST':
         form = ImgForm(request.POST, request.FILES)
         if form.is_valid():
@@ -26,8 +43,18 @@ def add_img(request):
 
     imgs = Img.objects.all()
 
-    context = {'form': form, 'imgs': imgs}
-    return render(request, 'testapp/add.html', context)
+    context = {'form': form, 'imgs': imgs, 'counter': cnt}
+
+    request.session['counter'] = cnt
+    response = HttpResponse(render_to_string('testapp/add.html', context, request))
+    response.set_cookie('counter', cnt)
+
+    if cnt >= 10:
+        response.delete_cookie('counter')
+
+    return response
+    # return render(request, 'testapp/add.html', context)
+
 
 
 # user1 = User.objects.create_user('ivanov', password='1234567890', email='ivanov@site.kz')

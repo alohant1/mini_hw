@@ -214,3 +214,16 @@ THUMBNAIL_DEFAULT_OPTIONS = {
 THUMBNAIL_MEDIA_ROOT = ''
 THUMBNAIL_MEDIA_URL = '/thumbs/'
 THUMBNAIL_BASEDIR = 'thumbs'
+
+# SESSION_ENGINE = 'django.contrib.session.backends.db'
+# SESSION_ENGINE = 'django.contrib.session.backends.file'
+# SESSION_ENGINE = 'django.contrib.session.backends.cache'
+# SESSION_ENGINE = 'django.contrib.session.backends.cache_db'
+# SESSION_ENGINE = 'django.contrib.session.backends.signed_cookies'
+
+# MESSAGES
+# MESSAGE_STORAGE = 'django.contrib.messages.storage.cookie.CookieStorage'
+# MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
+# MESSAGE_STORAGE = 'django.contrib.messages.storage.fallback.FallbackStorage' # по умолчанию
+
+# MESSAGE_LEVEL = 20
