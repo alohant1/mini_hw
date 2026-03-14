@@ -1,0 +1,22 @@
+{% extends "layout/basic.html" %}
+
+{% block title %}Добавление Изображения{% endblock %}
+
+{% block content %}
+<h2>Добавление Pdf</h2>
+
+
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+<br>
+
+    {% for pdf in pdfs %}
+        {# <div><img src="{{ pdf.pdf.url }}"></div> #}
+        <embed src="{{ pdf.pdf.url }}" type="application/pdf"/>
+    {% endfor %}
+
+{% endblock %}

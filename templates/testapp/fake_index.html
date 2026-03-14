@@ -1,0 +1,14 @@
+{% extends "layout/basic.html" %}
+
+{% load static %}
+{% load django_bootstrap5 %}
+{% load bbcode_tags %}
+
+{% block content %}
+
+
+    <embed src="{{ pdf.pdf.url }}" type="application/pdf"/>
+
+
+
+{% endblock %}
