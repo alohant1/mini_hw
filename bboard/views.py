@@ -10,6 +10,8 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.template import loader
 from django.template.loader import get_template, render_to_string
 from django.urls import reverse_lazy, reverse
+from django.views.decorators.cache import cache_page, never_cache
+from django.views.decorators.vary import vary_on_headers, vary_on_cookie
 from django.views.generic.base import View, TemplateView
 from django.views.generic import CreateView, ListView, UpdateView, DeleteView
 from django.views.generic.detail import  DetailView
@@ -22,6 +24,10 @@ from bboard.forms import BbForm, RubForm, RubricFormSet, SearchForm
 from bboard.models import Bb, Rubric
 
 
+# @cache_page(60 * 1)
+# @vary_on_headers('User-Agent', 'Cookie')
+# @vary_on_cookie('')
+@never_cache
 def index(request):
     # rubrics = Rubric.objects.annotate(cnt=Count('bb')).filter(cnt__gt=0)
 

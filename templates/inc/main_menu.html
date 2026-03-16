@@ -1,3 +1,6 @@
+{% load cache %}
+
+
 <nav>
     <a href="{% url 'bboard:index' %}">Главная</a>
     <a href="{% url 'bboard:add' %}">Добавить Объявление</a>
@@ -16,8 +19,11 @@
             <a href="{% url 'bboard:login' %}">Войти</a>
     {% endif %}
 
+    {% cache 60 navbar request.user.is_authenticated %}
     {% for rubric in rubrics %}
         <a href="{% url 'bboard:by_rubric' rubric.pk %}">
             {{ rubric.name }} ({{ rubric.cnt }})</a>
     {% endfor %}
+    {% endcache %}
 </nav>
+
