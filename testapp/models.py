@@ -118,3 +118,10 @@ class Img(models.Model):
         verbose_name = 'Изображение'
         verbose_name_plural = 'Изображения'
 
+
+class Whatever(models.Model):
+    name = models.CharField(max_length=60, verbose_name='Название')
+    number = models.PositiveSmallIntegerField(verbose_name='Малые положительные числа')
+    machine = models.ForeignKey('Machine', on_delete=models.PROTECT, verbose_name='Machine')
+    funny_words = models.CharField(max_length=60, verbose_name='Слова')
+    unfunny_words = models.CharField(max_length=60, verbose_name='Неинтересные слова')
