@@ -1,0 +1,26 @@
+{% load static %}
+
+{% load django_bootstrap5 %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    {% bootstrap_css %}
+
+    {% static 'style.css' as css_url %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{{ css_url }}">
+</head>
+<body>
+
+    <h1>AAAAAAAAAAAAAAAAAAAAAAAa</h1>
+    <h2>BBBBBBBBBBBBBBBBBBBBBBBb</h2>
+    <h3>Roses are red</h3>
+    <h4>Violts are blue</h4>
+    <h5 class="badge bg-warning text-dark">I know your {{ name }}</h5>
+    <h6 class="badge bg-warning text-dark">and your {{ email }} too</h6>
+
+    {% bootstrap_javascript %}
+</body>
+</html>
