@@ -1,0 +1,488 @@
+[
+  {
+    "model": "admin.logentry",
+    "pk": 2,
+    "fields": {
+      "action_time": "2025-12-01T15:58:00.703Z",
+      "user": 2,
+      "content_type": null,
+      "object_id": "1",
+      "object_repr": "Недвижимость",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 3,
+    "fields": {
+      "action_time": "2025-12-01T15:58:04.527Z",
+      "user": 2,
+      "content_type": null,
+      "object_id": "2",
+      "object_repr": "Транспорт",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 4,
+    "fields": {
+      "action_time": "2025-12-01T16:00:14.090Z",
+      "user": 2,
+      "content_type": null,
+      "object_id": "1",
+      "object_repr": "Объявление: Плотина",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 5,
+    "fields": {
+      "action_time": "2025-12-01T16:00:38.601Z",
+      "user": 2,
+      "content_type": null,
+      "object_id": "2",
+      "object_repr": "Объявление: Стена",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 6,
+    "fields": {
+      "action_time": "2025-12-01T16:00:54.233Z",
+      "user": 2,
+      "content_type": null,
+      "object_id": "3",
+      "object_repr": "Объявление: ГПТ-75",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 7,
+    "fields": {
+      "action_time": "2025-12-01T16:01:14.442Z",
+      "user": 2,
+      "content_type": null,
+      "object_id": "4",
+      "object_repr": "Объявление: Порш Панамера",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$cPMj1G7vrII8PYQ5wV3xyJ$HgBaup+eaPCbyl7E6aP4P3TvZ39KT9kBRp0HjGG0G/c=",
+      "last_login": "2026-02-02T15:07:25.346Z",
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2025-12-01T15:02:41.974Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "sessions.session",
+    "pk": "ehat8gg1cr2waeanu7f9nyy7473aazo5",
+    "fields": {
+      "session_data": ".eJxVjMsOgjAQRf-la9PQjoXWpXu-oRnmYVEDCYWV8d-VhIVu7znnvkzGbS15q7Lkkc3FeHP63Qakh0w74DtOt9nSPK3LONhdsQettp9ZntfD_TsoWMu3bn3olJsuJhIEdMkpaVQIKMhegQClIc9EFNQFABlahBiDpujOLOb9AQjAOPc:1vQ6E6:LnTMtiVvdc09d5l7ccok5doCxmhiD0hCrjWWZlMxl0k",
+      "expire_date": "2025-12-15T15:54:10.733Z"
+    }
+  },
+  {
+    "model": "sessions.session",
+    "pk": "ndyd5i2cg8kzb005gf1rhne8ifmpm4aw",
+    "fields": {
+      "session_data": ".eJxVjMsOgjAQRf-la9PQjoXWpXu-oRnmYVEDCYWV8d-VhIVu7znnvkzGbS15q7Lkkc3FeHP63Qakh0w74DtOt9nSPK3LONhdsQettp9ZntfD_TsoWMu3bn3olJsuJhIEdMkpaVQIKMhegQClIc9EFNQFABlahBiDpujOLOb9AQjAOPc:1vVAw7:CpNHVDdseYgS_ovKFOaZS4owb9ibO2P-_UNoaTtjmP8",
+      "expire_date": "2025-12-29T15:56:35.992Z"
+    }
+  },
+  {
+    "model": "sessions.session",
+    "pk": "s5uf3ut14fvg1cmf05wy50r3tpirmwtl",
+    "fields": {
+      "session_data": ".eJxVjMsOgjAQRf-la9PQjoXWpXu-oRnmYVEDCYWV8d-VhIVu7znnvkzGbS15q7Lkkc3FeHP63Qakh0w74DtOt9nSPK3LONhdsQettp9ZntfD_TsoWMu3bn3olJsuJhIEdMkpaVQIKMhegQClIc9EFNQFABlahBiDpujOLOb9AQjAOPc:1vmvWP:qSmgu7Xq2hcYJX6j-ZbvsBrbMaDw-OEzpQf3MVM_c3Y",
+      "expire_date": "2026-02-16T15:07:25.350Z"
+    }
+  },
+  {
+    "model": "captcha.captchastore",
+    "pk": 5,
+    "fields": {
+      "challenge": "IHG",
+      "response": "ihg",
+      "hashkey": "6e0b1ccdad4a08b426b3af7f080a064b769eabc8",
+      "expiration": "2026-02-09T16:03:24.341Z"
+    }
+  },
+  {
+    "model": "captcha.captchastore",
+    "pk": 6,
+    "fields": {
+      "challenge": "BRW",
+      "response": "brw",
+      "hashkey": "402ed266ad5a3ce2e6e0f0cfbd5e1350a1d70287",
+      "expiration": "2026-02-09T16:03:27.805Z"
+    }
+  },
+  {
+    "model": "captcha.captchastore",
+    "pk": 7,
+    "fields": {
+      "challenge": "DWG",
+      "response": "dwg",
+      "hashkey": "035010495e027db27efd93a70cc79da9554e03ed",
+      "expiration": "2026-02-09T16:03:32.661Z"
+    }
+  },
+  {
+    "model": "captcha.captchastore",
+    "pk": 8,
+    "fields": {
+      "challenge": "ZLQ",
+      "response": "zlq",
+      "hashkey": "afd4145d104c19ff188f2803c9e57c63a5a98d85",
+      "expiration": "2026-02-09T16:03:34.766Z"
+    }
+  },
+  {
+    "model": "captcha.captchastore",
+    "pk": 9,
+    "fields": {
+      "challenge": "FDX",
+      "response": "fdx",
+      "hashkey": "a7fb1589ba37d7573038e6d4552083bd5e99408a",
+      "expiration": "2026-02-09T16:03:35.422Z"
+    }
+  },
+  {
+    "model": "captcha.captchastore",
+    "pk": 10,
+    "fields": {
+      "challenge": "UWH",
+      "response": "uwh",
+      "hashkey": "d69355ada1b4f9398a8bd9de7dfb8f6b221fa13e",
+      "expiration": "2026-02-09T16:03:46.136Z"
+    }
+  },
+  {
+    "model": "testapp.appuser",
+    "pk": 1,
+    "fields": {
+      "is_activated": false,
+      "user": 2
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 1,
+    "fields": {
+      "name": "Болт",
+      "use_level": null,
+      "role": "UE"
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 2,
+    "fields": {
+      "name": "Гайка",
+      "use_level": null,
+      "role": "UE"
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 3,
+    "fields": {
+      "name": "Шайба",
+      "use_level": null,
+      "role": "UE"
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 4,
+    "fields": {
+      "name": "Шпилька",
+      "use_level": null,
+      "role": "UE"
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 5,
+    "fields": {
+      "name": "Гайколом",
+      "use_level": 123,
+      "role": "UE"
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 6,
+    "fields": {
+      "name": "Гайкалом",
+      "use_level": 1234,
+      "role": "UE"
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 7,
+    "fields": {
+      "name": "Молитвы",
+      "use_level": 1,
+      "role": "US"
+    }
+  },
+  {
+    "model": "testapp.spare",
+    "pk": 8,
+    "fields": {
+      "name": "Шурупоотверт",
+      "use_level": 0,
+      "role": "US"
+    }
+  },
+  {
+    "model": "testapp.machine",
+    "pk": 1,
+    "fields": {
+      "name": "Самосвал"
+    }
+  },
+  {
+    "model": "testapp.machine",
+    "pk": 2,
+    "fields": {
+      "name": "Тепловоз"
+    }
+  },
+  {
+    "model": "testapp.kit",
+    "pk": 1,
+    "fields": {
+      "machine": 1,
+      "spare": 1,
+      "count": 5
+    }
+  },
+  {
+    "model": "testapp.kit",
+    "pk": 2,
+    "fields": {
+      "machine": 1,
+      "spare": 2,
+      "count": 100
+    }
+  },
+  {
+    "model": "testapp.kit",
+    "pk": 4,
+    "fields": {
+      "machine": 2,
+      "spare": 1,
+      "count": 49
+    }
+  },
+  {
+    "model": "testapp.kit",
+    "pk": 5,
+    "fields": {
+      "machine": 2,
+      "spare": 3,
+      "count": 49
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 1,
+    "fields": {
+      "name": "Недвижимость",
+      "order": 4
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 2,
+    "fields": {
+      "name": "Транспорт",
+      "order": 11
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 3,
+    "fields": {
+      "name": "Бытовая техника",
+      "order": 2
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 4,
+    "fields": {
+      "name": "Сульхоз инвентарь",
+      "order": 9
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 5,
+    "fields": {
+      "name": "Мебель",
+      "order": 3
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 6,
+    "fields": {
+      "name": "Сантехника",
+      "order": 8
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 7,
+    "fields": {
+      "name": "Растения",
+      "order": 5
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 8,
+    "fields": {
+      "name": "Растения",
+      "order": 6
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 9,
+    "fields": {
+      "name": "Тестовая рубрика",
+      "order": 10
+    }
+  },
+  {
+    "model": "bboard.rubric",
+    "pk": 10,
+    "fields": {
+      "name": "Рубрикизм",
+      "order": 7
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 1,
+    "fields": {
+      "kind": "s",
+      "title": "Плотина1",
+      "content": "Бобровая",
+      "price": "100000.00",
+      "published": "2025-12-01T16:00:14.089Z",
+      "rubric": 1
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 2,
+    "fields": {
+      "kind": "s",
+      "title": "Земельный участок",
+      "content": "Большой",
+      "price": "100000.00",
+      "published": "2025-12-01T16:00:38.600Z",
+      "rubric": 1
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 3,
+    "fields": {
+      "kind": "s",
+      "title": "ГПТ-75",
+      "content": "Ай",
+      "price": "6200000.00",
+      "published": "2025-12-01T16:00:54.232Z",
+      "rubric": 2
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 4,
+    "fields": {
+      "kind": "s",
+      "title": "Порш Панамера",
+      "content": "А у мэра",
+      "price": "10000000.00",
+      "published": "2025-12-01T16:01:14.441Z",
+      "rubric": 2
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 5,
+    "fields": {
+      "kind": "s",
+      "title": "Диван",
+      "content": "Продавленный",
+      "price": "100.00",
+      "published": "2025-12-08T15:12:06.848Z",
+      "rubric": 5
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 6,
+    "fields": {
+      "kind": "s",
+      "title": "Раковина",
+      "content": "Сильно Битая",
+      "price": "50.00",
+      "published": "2025-12-08T15:40:57.585Z",
+      "rubric": 6
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 7,
+    "fields": {
+      "kind": "s",
+      "title": "Мотыга",
+      "content": "Ржавая",
+      "price": "200.00",
+      "published": "2025-12-08T15:45:57.121Z",
+      "rubric": 4
+    }
+  },
+  {
+    "model": "bboard.bb",
+    "pk": 8,
+    "fields": {
+      "kind": "s",
+      "title": "Лопата",
+      "content": "Почти новая",
+      "price": "1000.00",
+      "published": "2025-12-08T15:48:45.602Z",
+      "rubric": 4
+    }
+  }
+]

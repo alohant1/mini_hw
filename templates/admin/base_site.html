@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+
+
+{% load static %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'admin.css' %}">
+{% endblock extrastyle %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+
+
+{# Изменение вот тут #}
+<p class="testing"> Прогресс по изменению &nbsp; </p>
+
+
+
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+
+{% block nav-global %}
+{% endblock %}
+
