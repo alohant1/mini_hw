@@ -1,0 +1,2 @@
+Уважаемый {{ user }}, вам пришло сообщение!
+Chinese communistic party has given you social credits

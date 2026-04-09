@@ -1,0 +1,31 @@
+{% extends "layout/basic.html" %}
+
+{% load thumbnail %}
+
+{% block title %}Добавление Изображения{% endblock %}
+
+{% block content %}
+
+<h2>Counter: {{ counter }}</h2>
+
+<h2>Добавление Изображения</h2>
+
+
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить</button>
+    </form>
+    <br>
+    {% for img in imgs %}
+
+        {% thumbnail img.img 'default' as thumb %}
+        <div><img src="{{ thumb.url }}"></div>
+
+        <p>{{ img.img.desc }}</p>
+
+
+    {% endfor %}
+
+{% endblock %}
