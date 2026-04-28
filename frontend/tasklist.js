@@ -6,10 +6,10 @@ async function loadList() {
     const result = await fetch(`${domain}tasklist/`);
     if (result.ok) {
         const data = await result.json();
-        let s = '', d;
+        let s = '', t;
         for (let i = 0; i < data.length; i++) {
-            d = data[i];
-            s += `<li>${d.name}</li>`;
+            t = data[i];
+            s += `<li>${t.task}|| Описание: ${t.desc}</li>`;
         }
         list.innerHTML = s;
     } else {
